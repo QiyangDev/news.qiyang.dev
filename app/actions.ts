@@ -4,9 +4,11 @@ import { eq, sql } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
 
 import { getDb } from "@/lib/db"
-import { news } from "@/lib/db/schema"
+import { news, newsVote } from "@/lib/db/schema"
+import { requireCurrentUser } from "@/lib/session"
 
 export type SubmitNewsState = {
+  code?: "UNAUTHORIZED"
   message: string
   ok: boolean
 }
@@ -15,6 +17,16 @@ export async function submitNews(
   _previousState: SubmitNewsState,
   formData: FormData
 ): Promise<SubmitNewsState> {
+  const user = await requireCurrentUser()
+
+  if (!user) {
+    return {
+      code: "UNAUTHORIZED",
+      ok: false,
+      message: "Sign in to submit news.",
+    }
+  }
+
   const title = String(formData.get("title") ?? "").trim()
   const rawUrl = String(formData.get("url") ?? "").trim()
 
@@ -55,12 +67,40 @@ export async function submitNews(
 }
 
 export async function upvoteNews(newsId: string) {
+  const user = await requireCurrentUser()
+
+  if (!user) {
+    return {
+      code: "UNAUTHORIZED" as const,
+      ok: false,
+      message: "Sign in to up vote news.",
+    }
+  }
+
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(newsId)) {
     return { ok: false, message: "Invalid news id." }
   }
 
   try {
     const db = getDb()
+    const insertedVotes = await db
+      .insert(newsVote)
+      .values({
+        newsId,
+        userId: user.id,
+      })
+      .onConflictDoNothing({
+        target: [newsVote.userId, newsVote.newsId],
+      })
+      .returning({ id: newsVote.id })
+
+    if (insertedVotes.length === 0) {
+      return {
+        code: "ALREADY_VOTED" as const,
+        ok: false,
+        message: "You have already up voted this news.",
+      }
+    }
 
     await db
       .update(news)

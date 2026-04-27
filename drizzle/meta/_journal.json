@@ -8,6 +8,20 @@
       "when": 1777255083314,
       "tag": "0000_sour_sebastian_shaw",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1777264792995,
+      "tag": "0001_peaceful_scrambler",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1777270382660,
+      "tag": "0002_huge_toro",
+      "breakpoints": true
     }
   ]
 }

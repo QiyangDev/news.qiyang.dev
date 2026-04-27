@@ -15,6 +15,7 @@ import {
 } from "@tanstack/react-table"
 import { Columns3Icon, ExternalLink } from "lucide-react"
 
+import { DataTablePagination } from "@/components/news/data-table-pagination"
 import { NewsRowActions } from "@/components/news/news-row-actions"
 import { SubmitNewsSheet } from "@/components/news/submit-news-sheet"
 import { Button } from "@/components/ui/button"
@@ -27,14 +28,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination"
 import {
   Table,
   TableBody,
@@ -175,7 +168,7 @@ export function NewsDataTable({ news }: { news: NewsItem[] }) {
   ])
   const [pagination, setPagination] = React.useState<PaginationState>({
     pageIndex: 0,
-    pageSize: 10,
+    pageSize: 30,
   })
   const table = useReactTable({
     data: news,
@@ -188,26 +181,21 @@ export function NewsDataTable({ news }: { news: NewsItem[] }) {
     onSortingChange: setSorting,
     state: { columnVisibility, pagination, sorting },
   })
-  const pageCount = table.getPageCount()
-  const currentPage = table.getState().pagination.pageIndex + 1
   const visibleColumns = table
     .getAllColumns()
     .filter((column) => column.getCanHide())
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3 px-1">
-        <p className="text-sm text-muted-foreground">
-          {table.getFilteredRowModel().rows.length} news
-        </p>
+      <div className="flex items-center justify-end gap-3">
         <div className="flex items-center gap-2">
           <SubmitNewsSheet />
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
-                <Button variant="outline">
+                <Button variant="outline" size="icon" title="Columns">
                   <Columns3Icon />
-                  Columns
+                  <span className="sr-only">Columns</span>
                 </Button>
               }
             />
@@ -287,54 +275,7 @@ export function NewsDataTable({ news }: { news: NewsItem[] }) {
           </TableBody>
         </Table>
       </div>
-      {pageCount > 1 ? (
-        <div className="px-1">
-          <Pagination>
-            <PaginationContent>
-              <PaginationItem>
-                <PaginationPrevious
-                  href="#"
-                  aria-disabled={!table.getCanPreviousPage()}
-                  className={
-                    !table.getCanPreviousPage()
-                      ? "pointer-events-none opacity-50"
-                      : undefined
-                  }
-                  onClick={(event) => {
-                    event.preventDefault()
-                    table.previousPage()
-                  }}
-                />
-              </PaginationItem>
-              <PaginationItem>
-                <PaginationLink href="#" isActive onClick={(event) => event.preventDefault()}>
-                  {currentPage}
-                </PaginationLink>
-              </PaginationItem>
-              <PaginationItem>
-                <span className="px-2 text-sm text-muted-foreground">
-                  of {pageCount}
-                </span>
-              </PaginationItem>
-              <PaginationItem>
-                <PaginationNext
-                  href="#"
-                  aria-disabled={!table.getCanNextPage()}
-                  className={
-                    !table.getCanNextPage()
-                      ? "pointer-events-none opacity-50"
-                      : undefined
-                  }
-                  onClick={(event) => {
-                    event.preventDefault()
-                    table.nextPage()
-                  }}
-                />
-              </PaginationItem>
-            </PaginationContent>
-          </Pagination>
-        </div>
-      ) : null}
+      <DataTablePagination table={table} />
     </div>
   )
 }

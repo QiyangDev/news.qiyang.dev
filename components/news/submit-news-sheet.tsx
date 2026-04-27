@@ -1,9 +1,11 @@
-"use client"
+"use client";
 
-import { PlusIcon } from "lucide-react"
+import { PlusIcon } from "lucide-react";
+import { useState } from "react";
 
-import { SubmitNewsForm } from "@/components/news/submit-news-form"
-import { Button } from "@/components/ui/button"
+import { AuthDialog } from "@/components/auth/auth-dialog";
+import { SubmitNewsForm } from "@/components/news/submit-news-form";
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -11,16 +13,42 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet"
+} from "@/components/ui/sheet";
+import { authClient } from "@/lib/auth-client";
 
 export function SubmitNewsSheet() {
+  const { data: session } = authClient.useSession();
+  const [authOpen, setAuthOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  if (!session) {
+    return (
+      <>
+        <Button
+          variant="outline"
+          size="icon"
+          title="Submit news"
+          onClick={() => setAuthOpen(true)}
+        >
+          <PlusIcon />
+          <span className="sr-only">Submit news</span>
+        </Button>
+        <AuthDialog
+          open={authOpen}
+          onOpenChange={setAuthOpen}
+          onAuthenticated={() => setSheetOpen(true)}
+        />
+      </>
+    );
+  }
+
   return (
-    <Sheet>
+    <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
       <SheetTrigger
         render={
-          <Button>
+          <Button variant="outline" size="icon" title="Submit news">
             <PlusIcon />
-            Submit news
+            <span className="sr-only">Submit news</span>
           </Button>
         }
       />
@@ -34,5 +62,5 @@ export function SubmitNewsSheet() {
         <SubmitNewsForm />
       </SheetContent>
     </Sheet>
-  )
+  );
 }
