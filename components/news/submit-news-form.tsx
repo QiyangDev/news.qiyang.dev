@@ -1,7 +1,8 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect } from "react"
 import { useFormStatus } from "react-dom"
+import { toast } from "sonner"
 
 import { submitNews, type SubmitNewsState } from "@/app/actions"
 import { Button } from "@/components/ui/button"
@@ -23,11 +24,20 @@ function SubmitButton() {
   )
 }
 
-export function SubmitNewsForm() {
+export function SubmitNewsForm({ onSubmitted }: { onSubmitted?: () => void }) {
   const [state, formAction] = useActionState(
     submitNews,
     initialSubmitNewsState
   )
+
+  useEffect(() => {
+    if (!state.ok) {
+      return
+    }
+
+    toast.success(state.message)
+    onSubmitted?.()
+  }, [onSubmitted, state])
 
   return (
     <form
@@ -56,13 +66,9 @@ export function SubmitNewsForm() {
         />
       </div>
       <SubmitButton />
-      {state.message ? (
+      {state.message && !state.ok ? (
         <p
-          className={
-            state.ok
-              ? "text-sm text-muted-foreground"
-              : "text-sm text-destructive"
-          }
+          className="text-sm text-destructive"
           role="status"
         >
           {state.message}

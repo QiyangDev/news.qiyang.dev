@@ -59,7 +59,7 @@ export function SubmitNewsSheet() {
             Add a title and link. New submissions are published immediately.
           </SheetDescription>
         </SheetHeader>
-        <SubmitNewsForm />
+        <SubmitNewsForm onSubmitted={() => setSheetOpen(false)} />
       </SheetContent>
     </Sheet>
   );
