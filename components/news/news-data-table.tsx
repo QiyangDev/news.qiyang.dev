@@ -108,6 +108,11 @@ const columns: ColumnDef<NewsItem>[] = [
           className="inline-flex w-full min-w-0 items-center gap-1.5 truncate font-medium text-foreground underline-offset-4 hover:underline"
         >
           <span className="truncate">{news.title}</span>
+          {news.isHidden ? (
+            <span className="shrink-0 rounded-md border border-border px-1.5 py-0.5 text-xs font-normal text-muted-foreground">
+              Hidden
+            </span>
+          ) : null}
           <ExternalLink className="size-3.5 shrink-0 text-muted-foreground" />
         </a>
       )
@@ -148,7 +153,7 @@ const columns: ColumnDef<NewsItem>[] = [
   {
     id: "actions",
     header: () => <div className="text-right">Actions</div>,
-    cell: ({ row }) => <NewsRowActions newsId={row.original.id} />,
+    cell: ({ row }) => <NewsRowActions news={row.original} />,
     enableHiding: false,
     enableSorting: false,
     meta: { className: "w-20" },
@@ -225,10 +230,10 @@ export function NewsDataTable({ news }: { news: NewsItem[] }) {
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  className={getColumnClassName(header.column)}
-                >
+                  <TableHead
+                    key={header.id}
+                    className={getColumnClassName(header.column)}
+                  >
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -243,7 +248,10 @@ export function NewsDataTable({ news }: { news: NewsItem[] }) {
           <TableBody>
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row, rowIndex) => (
-                <TableRow key={row.id}>
+                <TableRow
+                  key={row.id}
+                  className={row.original.isHidden ? "opacity-70" : undefined}
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}

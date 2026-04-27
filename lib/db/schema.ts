@@ -74,6 +74,16 @@ export const news = pgTable(
     })
       .notNull()
       .defaultNow(),
+    updatedAt: timestamp("updated_at", {
+      mode: "string",
+      withTimezone: true,
+    })
+      .notNull()
+      .defaultNow(),
+    userId: text("user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    isHidden: boolean("is_hidden").notNull().default(false),
     votes: integer("votes").notNull().default(0),
   },
   (table) => [
