@@ -4,7 +4,7 @@ import { useActionState, useEffect } from "react"
 import { useFormStatus } from "react-dom"
 import { toast } from "sonner"
 
-import { submitNews, type SubmitNewsState } from "@/app/actions"
+import { submitNews, type SubmitNewsState } from "@/lib/news/actions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -25,10 +25,7 @@ function SubmitButton() {
 }
 
 export function SubmitNewsForm({ onSubmitted }: { onSubmitted?: () => void }) {
-  const [state, formAction] = useActionState(
-    submitNews,
-    initialSubmitNewsState
-  )
+  const [state, formAction] = useActionState(submitNews, initialSubmitNewsState)
 
   useEffect(() => {
     if (!state.ok) {
@@ -40,10 +37,7 @@ export function SubmitNewsForm({ onSubmitted }: { onSubmitted?: () => void }) {
   }, [onSubmitted, state])
 
   return (
-    <form
-      action={formAction}
-      className="grid gap-4 px-4 pb-4"
-    >
+    <form action={formAction} className="grid gap-4 px-4 pb-4">
       <div className="grid gap-1.5">
         <Label htmlFor="title">Title</Label>
         <Input
@@ -67,10 +61,7 @@ export function SubmitNewsForm({ onSubmitted }: { onSubmitted?: () => void }) {
       </div>
       <SubmitButton />
       {state.message && !state.ok ? (
-        <p
-          className="text-sm text-destructive"
-          role="status"
-        >
+        <p className="text-sm text-destructive" role="status">
           {state.message}
         </p>
       ) : null}

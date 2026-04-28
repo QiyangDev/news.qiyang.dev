@@ -107,7 +107,11 @@ export function AuthDialog({
             </p>
           ) : null}
           <Button type="submit" disabled={isPending}>
-            {isPending ? "Please wait..." : isSignUp ? "Create account" : "Sign in"}
+            {isPending
+              ? "Please wait..."
+              : isSignUp
+                ? "Create account"
+                : "Sign in"}
           </Button>
         </form>
         <Button

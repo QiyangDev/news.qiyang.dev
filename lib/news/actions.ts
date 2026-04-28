@@ -24,7 +24,9 @@ type NewsFormValues =
   | { ok: true; title: string; url: string }
 
 function validateNewsId(newsId: string) {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(newsId)
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+    newsId,
+  )
 }
 
 function validateNewsForm(formData: FormData): NewsFormValues {
@@ -52,7 +54,7 @@ function validateNewsForm(formData: FormData): NewsFormValues {
 
 export async function submitNews(
   _previousState: SubmitNewsState,
-  formData: FormData
+  formData: FormData,
 ): Promise<SubmitNewsState> {
   const user = await requireCurrentUser()
 
@@ -146,7 +148,7 @@ export async function upvoteNews(newsId: string) {
 
 export async function updateNews(
   newsId: string,
-  formData: FormData
+  formData: FormData,
 ): Promise<NewsActionResult> {
   const user = await requireCurrentUser()
 
@@ -201,7 +203,7 @@ export async function updateNews(
 
 export async function setNewsHidden(
   newsId: string,
-  hidden: boolean
+  hidden: boolean,
 ): Promise<NewsActionResult> {
   const user = await requireCurrentUser()
 

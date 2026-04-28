@@ -17,7 +17,7 @@ import {
   setNewsHidden,
   updateNews,
   upvoteNews,
-} from "@/app/actions"
+} from "@/lib/news/actions"
 import { AuthDialog } from "@/components/auth/auth-dialog"
 import { Button } from "@/components/ui/button"
 import {

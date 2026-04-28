@@ -238,7 +238,7 @@ export function NewsDataTable({ news }: { news: NewsItem[] }) {
                       ? null
                       : flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                   </TableHead>
                 ))}
@@ -264,7 +264,10 @@ export function NewsDataTable({ news }: { news: NewsItem[] }) {
                             1}
                         </span>
                       ) : (
-                        flexRender(cell.column.columnDef.cell, cell.getContext())
+                        flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )
                       )}
                     </TableCell>
                   ))}

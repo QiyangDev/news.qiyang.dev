@@ -18,7 +18,7 @@ export async function getLatestNews(): Promise<NewsListResult> {
       .where(
         user
           ? or(eq(news.isHidden, false), eq(news.userId, user.id))
-          : eq(news.isHidden, false)
+          : eq(news.isHidden, false),
       )
       .orderBy(desc(news.votes), desc(news.publishedAt), asc(news.title))
 
@@ -26,8 +26,7 @@ export async function getLatestNews(): Promise<NewsListResult> {
   } catch (error) {
     return {
       news: [],
-      error:
-        error instanceof Error ? error.message : "Failed to load news.",
+      error: error instanceof Error ? error.message : "Failed to load news.",
     }
   }
 }

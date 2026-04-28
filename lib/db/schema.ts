@@ -86,9 +86,7 @@ export const news = pgTable(
     isHidden: boolean("is_hidden").notNull().default(false),
     votes: integer("votes").notNull().default(0),
   },
-  (table) => [
-    check("news_votes_non_negative", sql`${table.votes} >= 0`),
-  ]
+  (table) => [check("news_votes_non_negative", sql`${table.votes} >= 0`)],
 )
 
 export const newsVote = pgTable(
@@ -110,7 +108,7 @@ export const newsVote = pgTable(
   },
   (table) => [
     unique("news_vote_user_news_unique").on(table.userId, table.newsId),
-  ]
+  ],
 )
 
 export type NewsItem = typeof news.$inferSelect

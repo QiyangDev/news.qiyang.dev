@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { PlusIcon } from "lucide-react";
-import { useState } from "react";
+import { PlusIcon } from "lucide-react"
+import { useState } from "react"
 
-import { AuthDialog } from "@/components/auth/auth-dialog";
-import { SubmitNewsForm } from "@/components/news/submit-news-form";
-import { Button } from "@/components/ui/button";
+import { AuthDialog } from "@/components/auth/auth-dialog"
+import { SubmitNewsForm } from "@/components/news/submit-news-form"
+import { Button } from "@/components/ui/button"
 import {
   Sheet,
   SheetContent,
@@ -13,13 +13,13 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
-import { authClient } from "@/lib/auth-client";
+} from "@/components/ui/sheet"
+import { authClient } from "@/lib/auth-client"
 
 export function SubmitNewsSheet() {
-  const { data: session } = authClient.useSession();
-  const [authOpen, setAuthOpen] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const { data: session } = authClient.useSession()
+  const [authOpen, setAuthOpen] = useState(false)
+  const [sheetOpen, setSheetOpen] = useState(false)
 
   if (!session) {
     return (
@@ -39,7 +39,7 @@ export function SubmitNewsSheet() {
           onAuthenticated={() => setSheetOpen(true)}
         />
       </>
-    );
+    )
   }
 
   return (
@@ -62,5 +62,5 @@ export function SubmitNewsSheet() {
         <SubmitNewsForm onSubmitted={() => setSheetOpen(false)} />
       </SheetContent>
     </Sheet>
-  );
+  )
 }

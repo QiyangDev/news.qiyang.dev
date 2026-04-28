@@ -1,14 +1,14 @@
-import { connection } from "next/server";
+import { connection } from "next/server"
 
-import { AuthStatus } from "@/components/auth/auth-status";
-import { NewsDataTable } from "@/components/news/news-data-table";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { getLatestNews } from "@/lib/news";
+import { AuthStatus } from "@/components/auth/auth-status"
+import { NewsDataTable } from "@/components/news/news-data-table"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { getLatestNews } from "@/lib/news"
 
 export default async function Home() {
-  await connection();
+  await connection()
 
-  const { news, error } = await getLatestNews();
+  const { news, error } = await getLatestNews()
 
   return (
     <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
@@ -37,5 +37,5 @@ export default async function Home() {
         </section>
       </div>
     </main>
-  );
+  )
 }
