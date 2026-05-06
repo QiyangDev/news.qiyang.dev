@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "News",
-  description: "A public news list powered by Supabase.",
+  description: "A public news list powered by PostgreSQL.",
 }
 
 export default function RootLayout({

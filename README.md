@@ -42,9 +42,15 @@ cp .env.example .env.local
 Fill in the required values:
 
 ```env
-DATABASE_URL="postgresql://..."
+DATABASE_URL="postgresql://news:news@localhost:5432/news"
 BETTER_AUTH_SECRET="generate-a-long-random-secret"
 BETTER_AUTH_URL="http://localhost:3000"
+```
+
+Start the local PostgreSQL database:
+
+```bash
+bun run db:up
 ```
 
 Push the database schema:
@@ -68,8 +74,16 @@ The Drizzle schema lives in [lib/db/schema.ts](./lib/db/schema.ts). Migrations a
 Useful commands:
 
 ```bash
+bun run db:up
+bun run db:down
 bun run db:generate
 bun run db:push
+```
+
+Local development uses the PostgreSQL service defined in [compose.yml](./compose.yml). The default local connection string is:
+
+```env
+DATABASE_URL="postgresql://news:news@localhost:5432/news"
 ```
 
 ## Scripts
